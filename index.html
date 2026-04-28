@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Crop Advisor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 🌿 Header -->
+<div style="background:#2e7d32; color:white; padding:15px; text-align:center; font-size:22px;">
+    🌱 Smart Crop Advisor
+</div>
+
+<!-- 🌾 Main Container -->
+<div class="container">
+
+    <h1>🌱 Crop Recommendation</h1>
+
+    <label>Soil Type</label>
+<input type="text" id="soil" placeholder="Enter soil (e.g. loamy, sandy, clay)">
+
+<label>Season</label>
+<input type="text" id="season" placeholder="Enter season (e.g. summer, winter, rainy)">
+
+<label>Water Availability</label>
+<input type="text" id="water" placeholder="Enter water level (low, medium, high)">
+
+<label>City</label>
+<input type="text" id="city" placeholder="Enter your city">
+
+    <label>Temperature:</label>
+    <select id="temp">
+        <option value="low">Low</option>
+        <option value="moderate">Moderate</option>
+        <option value="high">High</option>
+    </select>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button onclick="getRecommendation()">Get Recommendation</button>
+        <button onclick="clearHistory()">Clear History</button>
+        <button onclick="goToHistory()">View History</button>
+  <button onclick="goToResult()"> View Result</button>
+  </div>
+
+    <!-- Result -->
+    <h2 id="result"></h2>
+    <h3 id="result" style="margin-top:15px; color:#2e7d32;"></h3>
+
+    <!-- History -->
+    <div id="history"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

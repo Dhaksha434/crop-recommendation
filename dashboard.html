@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🌿 Navbar -->
+<div style="
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+    font-size:20px;
+    text-align:center;
+    font-weight:bold;
+">
+    🌱 Smart Crop Advisor
+</div>
+
+<!-- 👤 Welcome -->
+<h2 style="text-align:center; color:#2e7d32; margin-top:20px;">
+    Welcome, <span id="userName"></span> 👋
+</h2>
+
+<!-- 📊 Stats -->
+<h3 style="text-align:center;">Total Recommendations</h3>
+<p id="total" style="text-align:center; font-size:20px; font-weight:bold;"></p>
+
+<!-- 📊 Dashboard Cards -->
+<div style="
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+">
+
+<div style="
+    display:grid;
+    grid-template-columns: repeat(2, 220px);
+    gap:20px;
+">
+
+    <!-- 🌱 Get Recommendation -->
+    <div onclick="goToForm()" class="card">
+        🌱
+        <h3>Get Recommendation</h3>
+        <p>Find best crop</p>
+    </div>
+
+    <!-- 📜 View History -->
+    <div onclick="goToHistory()" class="card">
+        📜
+        <h3>View History</h3>
+        <p>Check past data</p>
+    </div>
+
+    <!-- 🧹 Clear History -->
+    <div onclick="clearHistory()" class="card">
+        🧹
+        <h3>Clear History</h3>
+        <p>Reset records</p>
+    </div>
+
+    <!-- 🚪 Logout -->
+    <div onclick="logout()" class="card">
+        🚪
+        <h3>Logout</h3>
+        <p>Exit system</p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// 🔐 Check login
+if (!localStorage.getItem("loggedIn")) {
+    window.location.href = "login.html";
+}
+
+// 👤 Show username
+let user = localStorage.getItem("user");
+document.getElementById("userName").innerText = user || "User";
+
+// 📂 Navigation
+function goToForm() {
+    window.location.href = "index.html";
+}
+
+function goToHistory() {
+    window.location.href = "history.html";
+}
+
+function logout() {
+    localStorage.removeItem("loggedIn");
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+
+// 📊 Load stats
+async function loadStats() {
+    try {
+        let res = await fetch("http://localhost:3000/history");
+        let data = await res.json();
+
+        document.getElementById("total").innerText = data.length;
+    } catch (e) {
+        document.getElementById("total").innerText = "0";
+    }
+}
+loadStats();
+
+</script>
+
+</body>
+</html>

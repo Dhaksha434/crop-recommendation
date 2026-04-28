@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: linear-gradient(to right, #e6ffe6, #ccf2ff);
+">
+
+<div style="
+    width:320px;
+    padding:25px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    text-align:center;
+">
+
+    <h2 style="color:#2e7d32;">📝 Create Account</h2>
+
+    <input type="text" id="username" placeholder="Username" style="margin-top:15px;">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="registerUser()">Register</button>
+
+    <p id="msg" style="margin-top:10px;"></p>
+
+    <p style="margin-top:10px;">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script>
+async function registerUser() {
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirm  = document.getElementById("confirm").value.trim();
+
+    // ✅ Basic validation
+    if (!username || !password) {
+        return showMsg("Fill all fields ❌", "red");
+    }
+    if (password !== confirm) {
+        return showMsg("Passwords do not match ❌", "red");
+    }
+    if (password.length < 4) {
+        return showMsg("Password must be at least 4 chars ❌", "red");
+    }
+
+    try {
+        let res = await fetch("http://localhost:3000/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        let data = await res.json();
+
+        if (data.success) {
+            showMsg("Registered successfully ✅ Redirecting...", "green");
+            setTimeout(() => window.location.href = "login.html", 1200);
+        } else {
+            showMsg(data.message || "Registration failed ❌", "red");
+        }
+
+    } catch (e) {
+        showMsg("Server error ❌", "red");
+    }
+}
+
+function showMsg(text, color) {
+    const el = document.getElementById("msg");
+    el.innerText = text;
+    el.style.color = color;
+}
+</script>
+
+</body>
+</html>

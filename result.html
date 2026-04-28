@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+</head>
+<body>
+
+<!-- 🌿 Navbar -->
+<div style="background:#2e7d32; padding:10px; color:white; text-align:center;">
+    🌱 Smart Crop Advisor
+</div>
+
+<!-- 🌱 Result -->
+<h1 style="text-align:center;">🌱 Recommended Crop</h1>
+<h2 id="result" style="text-align:center; color:#2e7d32;"></h2>
+<p id="tempDisplay" style="font-size:18px; color:#555;"></p>
+<!-- 🤖 AI Advice -->
+<div style="
+    margin:20px auto;
+    padding:15px;
+    background:#f1f8e9;
+    border-radius:10px;
+    width:70%;
+">
+    <h3>🤖 AI Farming Advice</h3>
+    <p id="aiAdvice">Loading advice...</p>
+</div>
+
+<!-- 🔙 Back Button -->
+<div style="text-align:center;">
+    <button onclick="goHome()">⬅ Back</button>
+</div>
+
+<script src="script.js"></script>
+
+<!-- ✅ IMPORTANT FIX SCRIPT -->
+<script>
+window.onload = async function () {
+
+    if (window.location.pathname.includes("result.html")) {
+
+        // 🚫 Prevent multiple API calls
+        if (sessionStorage.getItem("alreadyLoaded")) return;
+        sessionStorage.setItem("alreadyLoaded", "true");
+
+        let soil = localStorage.getItem("soil");
+        let season = localStorage.getItem("season");
+        let water = localStorage.getItem("water");
+        let city = localStorage.getItem("city");
+
+        try {
+            let temp = "moderate";
+
+            try {
+                temp = await getTemperatureCategory(city);
+            } catch (e) {
+                console.log("Weather API failed");
+            }
+
+            // 🌱 Fetch crop
+            let response = await fetch("http://localhost:3000/predict-crop", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ soil, season, water, temp })
+            });
+
+            let data = await response.json();
+
+            document.getElementById("result").innerText = data.result;
+
+            // 🤖 Fetch AI advice
+            let aiResponse = await fetch("http://localhost:3000/ai-advice", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    soil,
+                    season,
+                    water,
+                    temp,
+                    crop: data.result
+                })
+            });
+
+            let aiData = await aiResponse.json();
+
+            document.getElementById("aiAdvice").innerText = aiData.advice;
+
+        } catch (error) {
+            console.error(error);
+            document.getElementById("result").innerText = "Error ❌";
+        }
+    }
+};
+</script>
+
+</body>
+</html>
